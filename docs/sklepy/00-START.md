@@ -1,5 +1,8 @@
 # Apka Szybkie Czytanie: od pomysłu do App Store i Google Play
 
+> **Etap 2.** 28.11.2026 Piotr wybrał start jako PWA (strona instalowana jak apka, sprzedaż przez WTL): `../pwa/00-START.md`.
+> Ten folder wraca, gdy PWA udowodni sprzedaż.
+
 Dokumentacja pod płatną apkę mobilną Fundacji Pięć Plus, budowaną vibe codingiem w Claude Code.
 Spisana 28.11.2026 na podstawie kursu Kacpera Trzepiecińskiego (Akademia Automatyzacji: lekcje 090–101
 „Aplikacje mobilne w Claude Code”, 304 „Czy Twoja vibekodowana apka jest legalna?”), jego publicznego
