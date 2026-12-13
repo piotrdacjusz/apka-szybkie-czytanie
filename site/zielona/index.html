@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Szybkie Czytanie</title>
+  <meta name="description" content="Streszczenia książek na 5 minut i trening tempa czytania. Fundacja Pięć Plus.">
+  <meta name="theme-color" content="#FBF9F3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../ikony/ikona-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="../ikony/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Czytanie">
+  <link rel="preload" href="fonty/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonty/lato-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonty/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="zielona.css">
+  <script>
+    // motyw przed pierwszym malowaniem, bez mignięcia
+    try { var m = JSON.parse(localStorage.getItem('sc.v1') || '{}').ustawienia; if (m && m.motyw && m.motyw !== 'auto') document.documentElement.dataset.motyw = m.motyw; } catch (e) {}
+    // wersja zielona: wspólna logika i karty z ../app.js i ../karty.json, własne rysunki (tusz + akwarela, GPT)
+    (function () {
+      var RYS = { 'seneka-o-krotkosci-zycia': 'seneka', 'marek-aureliusz-rozmyslania': 'marek-aureliusz', 'epiktet-encheiridion': 'epiktet',
+        'franklin-autobiografia': 'franklin', 'thoreau-walden': 'thoreau', 'sun-zi-sztuka-wojny': 'sun-zi' };
+      var img = function (plik, klasa, w, h, lazy) { return '<img class="' + klasa + '" src="rysunki/' + plik + '.webp" alt="" width="' + w + '" height="' + h + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async">'; };
+      window.SC_WARIANT = {
+        baza: '../',
+        okladka: function (k) { return RYS[k.id] ? img(RYS[k.id] + '-m', 'okladka-rys', 92, 92, true) : null; },
+        rysunek: function (gdzie, k) {
+          if (gdzie === 'start') return img('start', 'rys rys-start', 840, 560);
+          if (gdzie === 'karta') return k && RYS[k.id] ? img(RYS[k.id], 'rys rys-karta', 420, 420) : '';
+          if (gdzie === 'test') return img('test', 'rys rys-test', 380, 380);
+          if (gdzie === 'wynik') return img('wynik', 'rys rys-wynik', 300, 300);
+          if (gdzie === 'pusto') return img('pusto', 'rys rys-pusto', 340, 340);
+          return '';
+        },
+      };
+    })();
+  </script>
+</head>
+<body>
+  <main id="app" aria-live="polite"></main>
+  <nav id="dol" class="dol" aria-label="Nawigacja">
+    <a href="#/" data-zakladka="biblioteka">Biblioteka</a>
+    <a href="#/postep" data-zakladka="postep">Postęp</a>
+    <a href="#/ustawienia" data-zakladka="ustawienia">Ustawienia</a>
+  </nav>
+  <div id="pasek-wersji" class="pasek-wersji" hidden>
+    <span>Jest nowa wersja apki.</span><button type="button" id="odswiez">Odśwież</button>
+  </div>
+  <script src="../app.js"></script>
+</body>
+</html>

@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import { chromium, devices } from './pw.mjs';
 
 const URL_ = process.argv[2] || 'https://piotrdacjusz.github.io/apka-szybkie-czytanie/';
-const ZRZUTY = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'docs', 'zrzuty');
+// ZRZUTY=docs/zrzuty/zielona — inny folder (np. wersja zielona); TYLKO=02,03,08 — tylko zrzuty o tych numerach
+const ZRZUTY = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', process.env.ZRZUTY || path.join('docs', 'zrzuty'));
+const TYLKO = process.env.TYLKO ? process.env.TYLKO.split(',') : null;
 const MOTYW = process.env.MOTYW || 'light';
 fs.mkdirSync(ZRZUTY, { recursive: true });
 const bledy = [];
@@ -19,7 +21,7 @@ p.on('console', m => { if (m.type() === 'error') bledy.push(`console: ${m.text()
 p.on('pageerror', e => bledy.push(`pageerror: ${e.message}`));
 p.on('requestfailed', r => bledy.push(`request: ${r.url()} ${r.failure()?.errorText}`));
 p.on('dialog', d => d.accept());
-const zrzut = async (nazwa, pelny = false) => { await p.waitForTimeout(400); await p.screenshot({ path: path.join(ZRZUTY, `${nazwa}.png`), fullPage: pelny }); log('zrzut', nazwa); };
+const zrzut = async (nazwa, pelny = false) => { if (TYLKO && !TYLKO.includes(nazwa.slice(0, 2))) return; await p.waitForTimeout(400); await p.screenshot({ path: path.join(ZRZUTY, `${nazwa}.png`), fullPage: pelny }); log('zrzut', nazwa); };
 
 try {
   await p.goto(URL_, { waitUntil: 'networkidle' });

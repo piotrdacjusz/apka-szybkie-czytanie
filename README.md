@@ -6,6 +6,13 @@ dostajesz tempo, zrozumienie i efektywne tempo (sł./min × zrozumienie). Postę
 **Adres:** https://piotrdacjusz.github.io/apka-szybkie-czytanie/
 Na iPhonie: Safari → Udostępnij → „Do ekranu początkowego”. Po instalacji działa bez internetu.
 
+**Wersja zielona (drugi wygląd):** https://piotrdacjusz.github.io/apka-szybkie-czytanie/zielona/ — ta sama logika (`site/app.js`)
+i karty (`site/karty.json`), własny wygląd w `site/zielona/` (zieleń lasu i papier jak landing SC / radiobielany.pl, Lato + Caveat,
+rysunki tuszem z zieloną akwarelą). Postęp w localStorage wspólny z wersją główną. Hooki wyglądu: `window.SC_WARIANT` w
+`site/zielona/index.html` (`baza`, `okladka(k)`, `rysunek(gdzie, k)`). Rysunki: Codex na Intelu → `scripts/rysunki-zielona.py <folder png>`
+(przycięcie, webp) → `scripts/weryfikator-rysunkow.py pary.json wynik.json` (GPT odrzuca slop). Nowa karta bez rysunku dostaje okładkę typograficzną.
+Test: `ZRZUTY=docs/zrzuty/zielona TYLKO=02,03,07,08,09 npm run test:sciezka -- <adres>/zielona/`.
+
 ## Co jest w MVP (etap 1, bez backendu)
 
 - Biblioteka kart (treści z `content/karty/*.md`).

@@ -5,6 +5,9 @@
 const TEMPO_MIN = 150, TEMPO_MAX = 900;
 const $ = (s, el = document) => el.querySelector(s);
 const app = $('#app');
+// wariant wyglądu (np. /zielona/): window.SC_WARIANT = { baza, okladka(k), rysunek(gdzie, k) }; bez niego apka wygląda jak zawsze
+const W = window.SC_WARIANT || {};
+const rys = (gdzie, k) => (W.rysunek && W.rysunek(gdzie, k)) || '';
 
 /* ================= dostęp (etap 2) =================
    Dziś: plan darmowy, wszystko otwarte. W etapie 2 tu wchodzi sprawdzenie dostępu z serwera
@@ -48,7 +51,8 @@ function seriaDni() {
 /* ================= treści ================= */
 let KARTY = [];
 async function wczytajKarty() {
-  const r = await fetch('karty.json', { cache: 'no-cache' }).catch(() => fetch('karty.json'));
+  const u = (W.baza || '') + 'karty.json';
+  const r = await fetch(u, { cache: 'no-cache' }).catch(() => fetch(u));
   KARTY = (await r.json()).karty;
 }
 const karta = id => KARTY.find(k => k.id === id);
@@ -56,6 +60,7 @@ const kolorOkladki = k => (KARTY.indexOf(k)) % 3;
 const nazwiskoNaOkladke = a => (a || '').split(/\s+/).slice(-1)[0] || '';
 // okładka: pełne imię i nazwisko autora; dłuższe słowa = mniejszy krój, żeby nic się nie ucinało
 const okladka = k => {
+  if (W.okladka) { const o = W.okladka(k); if (o) return o; }
   const a = k.autor || k.tytul, maks = Math.max(...a.split(/\s+/).map(w => w.length));
   const px = maks <= 6 ? 17 : maks <= 7 ? 15.5 : maks <= 8 ? 14 : 12.5;
   return `<div class="okladka k${kolorOkladki(k)}" aria-hidden="true" style="font-size:${px}px">${esc(a)}</div>`;
@@ -95,6 +100,7 @@ function ekranBiblioteka() {
   app.innerHTML = `
     <header class="naglowek"><div>
       <div class="marka"><b>Szybkie Czytanie</b><span>Fundacja Pięć Plus</span></div>
+      ${rys('start')}
       ${tempoPokaz ? `
         <div class="tempo-duze">
           <span class="liczba">${tempoPokaz}</span><span class="jedn">sł./min</span>
@@ -154,6 +160,7 @@ function ekranKarta(k) {
     app.innerHTML = `
     <div class="ekran">
       <a class="wstecz" href="#/">← Biblioteka</a>
+      ${rys('karta', k)}
       <div class="kat">${esc(k.kategoria)}${k.podtytul ? ` · ${esc(k.podtytul)}` : ''}</div>
       <h1>${esc(k.tytul)}</h1>
       <div class="autor">${esc(k.autor)}</div>
@@ -466,6 +473,7 @@ function ekranWynik(k) {
   const ps = k.podsumowanie || {};
   app.innerHTML = `
     <div class="ekran">
+      ${rys('wynik', k)}
       <div class="kat">${esc(k.tytul)} · ${esc(k.autor)}</div>
       <div class="wynik-glowny">
         <span class="liczba">${w.efekt}</span><span class="jedn">sł./min</span>
@@ -504,6 +512,7 @@ function ekranTest() {
   app.innerHTML = `
     <div class="ekran">
       <a class="wstecz" href="#/">← Wróć</a>
+      ${rys('test')}
       <h1>Test tempa</h1>
       <p class="opis">Przeczytasz krótki fragment, ${slowaTxt(slowa)}. Czytaj tak jak zwykle, bez pośpiechu, i zapamiętaj sens. Czas mierzy się sam.</p>
       <div class="dolny-przycisk"><button class="btn" id="start">Start</button></div>
@@ -584,7 +593,7 @@ function ekranPostep() {
         <ul class="historia">${S.sesje.slice().reverse().slice(0, 30).map(s => `
           <li><div><div class="t">${esc(s.tytul)}</div><div class="d">${dataKrotka(s.data)} · ${s.tryb === 'blysk' ? 'błysk' : 'linijka'} · ${s.tempoRealne} sł./min · ${s.zrozumienie}%</div></div>
           <div class="w">${s.efektywne}</div></li>`).join('')}</ul>
-      </div>` : `<p class="pusto">Tu pojawi się wykres po pierwszej przeczytanej karcie.</p><a class="btn" href="#/">Wybierz kartę</a>`}
+      </div>` : `${rys('pusto')}<p class="pusto">Tu pojawi się wykres po pierwszej przeczytanej karcie.</p><a class="btn" href="#/">Wybierz kartę</a>`}
       ${S.testy.length ? `<p class="pusto">Testy tempa: ${S.testy.map(x => `${dataKrotka(x.data)} ${x.wpm}`).join(' · ')}</p>` : ''}
     </div>`;
 }

@@ -161,6 +161,9 @@ function parsujKarte(tekst, plik) {
       opis: meta.opis || '', slowa,
       ...(meta.kolejnosc != null ? { kolejnosc: meta.kolejnosc } : {}),
       podsumowanie, pytania,
+      // powtórki (krzywa zapominania) i master quiz: pola z frontmattera karty, bez zmian
+      ...(Array.isArray(meta.pytania_powtorka) ? { pytania_powtorka: meta.pytania_powtorka } : {}),
+      ...(Array.isArray(meta.dopasuj) ? { dopasuj: meta.dopasuj } : {}),
       zrodlo: path.basename(plik),
     },
     idee,

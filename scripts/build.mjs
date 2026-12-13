@@ -41,4 +41,15 @@ for (const f of ['index.html', 'app.js', 'styles.css', 'karty.json', 'manifest.w
 const wersja = h.digest('hex').slice(0, 10);
 const sw = path.join(SITE, 'sw.js');
 fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/const WERSJA = '[^']*'/, `const WERSJA = '${wersja}'`));
-console.log(`karty.json: ${karty.length} kart (${karty.map(k => k.slowa + ' sł.').join(', ')}) · cache ${wersja}`);
+// wersja zielona (site/zielona/): własny service worker, ta sama logika (app.js) i karty
+const Z = path.join(SITE, 'zielona');
+let wersjaZ = '';
+if (fs.existsSync(path.join(Z, 'sw.js'))) {
+  const hz = crypto.createHash('sha1');
+  for (const f of ['app.js', 'karty.json', 'zielona/index.html', 'zielona/zielona.css', 'zielona/manifest.webmanifest',
+    ...fs.readdirSync(path.join(Z, 'rysunki')).sort().map(f => `zielona/rysunki/${f}`)]) hz.update(fs.readFileSync(path.join(SITE, f)));
+  wersjaZ = hz.digest('hex').slice(0, 10);
+  const swz = path.join(Z, 'sw.js');
+  fs.writeFileSync(swz, fs.readFileSync(swz, 'utf8').replace(/const WERSJA = '[^']*'/, `const WERSJA = '${wersjaZ}'`));
+}
+console.log(`karty.json:${karty.length} kart (${karty.map(k => k.slowa + ' sł.').join(', ')}) · cache ${wersja}`);
