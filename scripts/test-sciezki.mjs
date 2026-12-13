@@ -38,20 +38,22 @@ try {
   await p.waitForSelector('.pozycja');
   await zrzut('02-biblioteka');
 
-  for (const tryb of ['linijka', 'blysk']) {
-    await p.click('.pozycja >> nth=0');
+  // Seneka w obu trybach + jedna z nowych kart (druga w bibliotece) w błysku do końca
+  for (const [nr, tryb, doKonca] of [[0, 'linijka', true], [0, 'blysk', false], [1, 'blysk', true]]) {
+    await p.click(`.pozycja >> nth=${nr}`);
+    log('karta:', await p.textContent('.ekran h1'), '·', tryb);
     await p.waitForSelector('#czytaj');
     await p.click(`[data-tryb="${tryb}"]`);
     await p.$eval('#tempo', el => { el.value = 900; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
-    if (tryb === 'linijka') await zrzut('03-karta-przed-czytaniem', true);
+    if (nr === 0 && tryb === 'linijka') await zrzut('03-karta-przed-czytaniem', true);
     await p.click('#czytaj');
     await p.waitForSelector('#scena-czytania', { state: 'attached' });
     await p.mouse.click(195, 420); // start
     await p.waitForTimeout(tryb === 'linijka' ? 12000 : 9000);
-    await zrzut(tryb === 'linijka' ? '04-czytanie-linijka' : '05-czytanie-blysk');
-    if (tryb === 'linijka') {
-      // do końca tekstu (782 sł. przy 900 sł./min ≈ 52 s)
-      await p.waitForSelector('.licznik-pyt', { timeout: 90000 });
+    if (nr === 0) await zrzut(tryb === 'linijka' ? '04-czytanie-linijka' : '05-czytanie-blysk');
+    if (doKonca) {
+      // do końca tekstu (~900 sł. przy 900 sł./min ≈ 1 min)
+      await p.waitForSelector('.licznik-pyt', { timeout: 120000 });
     } else {
       await p.mouse.click(195, 420); // pauza
       await p.waitForSelector('#pauza.widoczna');
@@ -64,14 +66,14 @@ try {
       if (!(await p.$('.licznik-pyt'))) break;
       await p.click(`.odp >> nth=${i % 2}`);
       await p.waitForSelector('#dalej');
-      if (tryb === 'linijka' && i === 0) await zrzut('07-pytanie-wyjasnienie');
+      if (nr === 0 && tryb === 'linijka' && i === 0) await zrzut('07-pytanie-wyjasnienie');
       await p.click('#dalej');
       await p.waitForTimeout(150);
     }
     await p.waitForSelector('.wynik-glowny');
     const w = await p.$$eval('.wynik-glowny .liczba, .dwie .l', e => e.map(x => x.textContent));
-    log(`${tryb}: efektywne ${w[0]}, tempo ${w[1]}, zrozumienie ${w[2]}`);
-    if (tryb === 'linijka') await zrzut('08-wynik', true);
+    log(`  wynik ${tryb}: efektywne ${w[0]}, tempo ${w[1]}, zrozumienie ${w[2]}`);
+    if (nr === 0 && tryb === 'linijka') await zrzut('08-wynik', true);
     await p.goto(URL_ + '#/');
     await p.waitForSelector('.pozycja');
   }

@@ -54,6 +54,12 @@ async function wczytajKarty() {
 const karta = id => KARTY.find(k => k.id === id);
 const kolorOkladki = k => (KARTY.indexOf(k)) % 3;
 const nazwiskoNaOkladke = a => (a || '').split(/\s+/).slice(-1)[0] || '';
+// okładka: pełne imię i nazwisko autora; dłuższe słowa = mniejszy krój, żeby nic się nie ucinało
+const okladka = k => {
+  const a = k.autor || k.tytul, maks = Math.max(...a.split(/\s+/).map(w => w.length));
+  const px = maks <= 6 ? 17 : maks <= 7 ? 15.5 : maks <= 8 ? 14 : 12.5;
+  return `<div class="okladka k${kolorOkladki(k)}" aria-hidden="true" style="font-size:${px}px">${esc(a)}</div>`;
+};
 
 /* ================= router ================= */
 let sprzatanie = null; // zatrzymanie czytnika przy zmianie ekranu
@@ -111,7 +117,7 @@ function ekranBiblioteka() {
         const n = najlepsze(k.id);
         const min = Math.max(1, Math.round(k.slowa / tempoCzyt));
         return `<li><a class="pozycja" href="#/karta/${encodeURIComponent(k.id)}">
-          <div class="okladka k${kolorOkladki(k)}" aria-hidden="true">${esc(nazwiskoNaOkladke(k.autor))}</div>
+          ${okladka(k)}
           <div>
             <div class="kat">${esc(k.kategoria)}</div>
             <h3>${esc(k.tytul)}</h3>
@@ -120,7 +126,7 @@ function ekranBiblioteka() {
           </div></a></li>`;
       }).join('')}
     </ul>
-    <div class="stopka">Nowe karty dochodzą co tydzień.</div>`;
+    <div class="stopka">Fundacja Pięć Plus · <a href="https://5plus.edu.pl">5plus.edu.pl</a></div>`;
   const x = $('#schowaj-instalacje');
   if (x) x.onclick = () => { S.instalacjaSchowana = true; zapisz(); x.closest('.instalacja').remove(); };
   const ins = $('#instaluj');
@@ -477,7 +483,7 @@ function ekranWynik(k) {
         ${ps.ruch ? `<div class="ruch"><b>${esc(ps.ruch.etykieta)}:</b> ${esc(ps.ruch.tekst)}</div>` : ''}
       </div>` : ''}
       <div class="przyciski">
-        ${nastepna ? `<a class="btn" href="#/karta/${encodeURIComponent(nastepna.id)}">Następna: ${esc(nastepna.tytul)}</a>` : ''}
+        ${nastepna ? `<a class="btn" href="#/karta/${encodeURIComponent(nastepna.id)}">Następna: ${esc(nazwiskoNaOkladke(nastepna.autor))}, ${esc(nastepna.tytul)}</a>` : ''}
         <a class="btn ${nastepna ? 'btn-drugi' : ''}" href="#/postep">Postęp</a>
         <a class="link" href="#/karta/${encodeURIComponent(k.id)}" style="text-align:center">Przeczytaj jeszcze raz</a>
       </div>

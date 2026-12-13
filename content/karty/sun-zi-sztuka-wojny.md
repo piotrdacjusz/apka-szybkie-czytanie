@@ -3,9 +3,9 @@ id: sun-zi-sztuka-wojny
 tytul: Sztuka wojny
 autor: Sun Zi
 kategoria: Strategia
-podtytul: Chiński generał o pracy i decyzjach
-opis: Projekt się ciągnie, zespół nie słucha, a każda narada kończy się kłótnią? „Sztukę wojny” tradycja przypisuje Sun Zi, chińskiemu generałowi sprzed około dwóch i pół tysiąca lat. To trzynaście krótkich rozdziałów o tym, jak wygrywać bez niepotrzebnych bitew. Dowiesz się, czemu wygrywa się przed walką i po co zostawiać przeciwnikowi wyjście.
-slowa: 876
+podtytul: Strategia Sun Zi w przykładach z pracy
+opis: Projekt się ciągnie, a na naradach wciąż wraca ten sam spór? „Sztukę wojny” tradycja przypisuje Sun Zi, chińskiemu generałowi sprzed około dwóch i pół tysiąca lat. To trzynaście krótkich rozdziałów o tym, jak wygrywać bez niepotrzebnych bitew. Dowiesz się, czemu wygrywa się przed walką i po co zostawiać przeciwnikowi wyjście.
+slowa: 885
 podsumowanie:
   teza: Sun Zi uczy wygrywać przygotowaniem i rozumem, a walkę zostawiać na ostatek.
   punkty:
@@ -22,40 +22,40 @@ pytania:
   - typ: teza
     pytanie: "Kierowniczka działu mówi: „Sun Zi był generałem, więc jego rada brzmi: atakuj pierwszy i zmiażdż konkurencję”. Co jest nie tak w tym odczytaniu?"
     odpowiedzi:
-      - Nic, Sun Zi najwyżej cenił odwagę w ataku.
-      - Sun Zi najwyżej ceni zwycięstwo bez walki, a otwartą bitwę i oblężenie uważa za gorsze wyjścia.
+      - Nic, szybki atak oszczędza siły, więc to trafne odczytanie.
+      - Sun Zi najwyżej ceni zwycięstwo bez walki.
       - Sun Zi radzi w ogóle nie rywalizować i unikać konkurencji.
     poprawna: 1
-    wyjasnienie: Dla Sun Zi szczytem jest złamać opór przeciwnika bez walki. Rywalizacji nie odradza, odradza tylko płacenie za wygraną więcej, niż trzeba.
+    wyjasnienie: Dla Sun Zi szczytem jest złamać opór przeciwnika bez walki. Rywalizacji nie odradza, odradza płacenie za wygraną więcej, niż trzeba.
     idee:
       - 4
   - typ: przyklad
-    pytanie: Czego uczy pierwsza połowa historii o musztrze dam dworu?
+    pytanie: Zespół źle wykonał zadanie. Co według historii o musztrze dam dworu sprawdzić najpierw?
     odpowiedzi:
-      - Że dyscyplinę buduje się surowymi karami.
-      - Że królowie nie powinni się wtrącać do spraw wojska.
-      - Że zanim obwini się wykonawców, trzeba sprawdzić, czy polecenie było jasne.
+      - Czy trzeba zaostrzyć kary.
+      - Czy zadanie trafiło do właściwych osób.
+      - Czy polecenie jasno określało, czego się oczekuje.
     poprawna: 2
-    wyjasnienie: "Po pierwszym śmiechu Sun Zi wziął winę na siebie: niejasne komendy to błąd dowódcy. Kara przyszła dopiero przy jasnych komendach i to ta część jest okrutna, a nie praktyczna."
+    wyjasnienie: "Po pierwszym śmiechu Sun Zi wziął winę na siebie: niejasne komendy to błąd dowódcy. Dopiero przy jasnych komendach obarczył winą dowódczynie."
     idee:
       - 1
   - typ: prawda_falsz
     pytanie: „Według Sun Zi długa, staranna kampania jest bezpieczniejsza niż szybka, bo daje więcej czasu na przygotowanie.”
     odpowiedzi:
-      - Prawda
-      - Fałsz
+      - "Prawda: dodatkowy czas kampanii zmniejsza ryzyko błędów."
+      - "Fałsz: przedłużanie kampanii zużywa ludzi i zasoby."
     poprawna: 1
-    wyjasnienie: Przygotowanie robi się przed walką. Sama kampania ma być krótka, bo przewlekanie wyniszcza ludzi i skarbiec, a żadne państwo nie skorzystało na długiej wojnie.
+    wyjasnienie: Rachunek przewag robi się przed walką. Sama kampania ma być krótka, bo przewlekanie wyniszcza ludzi i skarbiec, a żadne państwo nie skorzystało na długiej wojnie.
     idee:
       - 5
   - typ: zastosowanie
-    pytanie: Współpracownik upiera się, że termin ustalono na piątek, a w mailu stoi środa. Co doradziłby Sun Zi?
+    pytanie: Współpracownik upiera się, że termin ustalono na piątek, a w mailu stoi środa. Która reakcja stosuje radę Sun Zi o zostawianiu wyjścia?
     odpowiedzi:
-      - Przesłać maila całemu zespołowi, żeby wszyscy wiedzieli, kto się pomylił.
+      - Najpierw doprowadzić do przyznania się do błędu, potem ustalić dalsze kroki.
       - "Pokazać maila w cztery oczy i dać wyjście: „łatwo się pomylić przy tylu terminach, co robimy teraz?”"
       - Przesunąć termin na piątek, żeby uniknąć sporu.
     poprawna: 1
-    wyjasnienie: "Sun Zi radzi zostawić otoczonemu przeciwnikowi wyjście, bo przyparty do muru broni się najzacieklej. Ustępowanie dla świętego spokoju to inna sprawa: cel, czyli termin w środę, zostaje."
+    wyjasnienie: Sun Zi radzi zostawić otoczonemu przeciwnikowi wyjście, bo przyparty do muru broni się najzacieklej. Rozmowa w cztery oczy pozwala wyjaśnić pomyłkę i ustalić, co dalej. Ustąpienie dla świętego spokoju to już inna sprawa.
     idee:
       - 6
 zrodlo: sun-zi-sztuka-wojny.md
@@ -63,7 +63,7 @@ zrodlo: sun-zi-sztuka-wojny.md
 
 ## Sto osiemdziesiąt dam dworu
 
-Historyk Sima Qian, który żył kilkaset lat po Sun Zi, opowiada, jak generał dostał posadę. Król państwa Wu przeczytał jego trzynaście rozdziałów i chciał sprawdzić, czy autor umie coś więcej niż pisać. Dał mu do musztry sto osiemdziesiąt dam dworu.
+Według opowieści historyka Sima Qiana, spisanej kilkaset lat po czasach Sun Zi, generał dostał posadę tak. Król państwa Wu przeczytał jego trzynaście rozdziałów i chciał sprawdzić, czy autor umie coś więcej niż pisać. Dał mu do musztry sto osiemdziesiąt dam dworu.
 
 Sun Zi podzielił je na dwa oddziały, a na ich czele postawił dwie ulubione nałożnice króla. Wyjaśnił komendy i dał sygnał bębnem. Damy wybuchnęły śmiechem.
 
@@ -89,11 +89,11 @@ Przed najbliższą ważną rozmową spisz na jednej kartce swoje przewagi i sła
 
 Najczęściej cytowana myśl Sun Zi dotyczy wiedzy. Kto zna przeciwnika i zna siebie, temu nawet sto bitew nie grozi klęską. Kto zna siebie, a przeciwnika nie, raz wygra, raz przegra. Kto nie zna ani jednego, ani drugiego, przegra każdą bitwę.
 
-Ciekawe, że druga połowa tego przepisu bywa trudniejsza. O konkurencji można poczytać i popytać. Własne słabe strony widać gorzej, bo mało kto lubi im się przyglądać.
+Własne słabości trudniej dostrzec. O konkurencji można poczytać i popytać. Własne słabe strony widać gorzej, bo mało kto lubi im się przyglądać.
 
-W pracy przeciwnik rzadko jest wrogiem. Częściej to klient, który twardo negocjuje, albo projekt z ukrytymi pułapkami. Znać go to wiedzieć, czego chce i czego się boi.
+W pracy przeciwnik rzadko jest wrogiem. Częściej to klient, który twardo negocjuje. Znać go to wiedzieć, czego chce i czego się boi.
 
-Znać siebie to uczciwie wiedzieć, ile się umie, ile ma się czasu i na czym zwykle się wykłada. Tę część Sun Zi stawia na równi z wywiadem o wrogu.
+Znać siebie to wiedzieć, ile się umie, ile ma się czasu i na czym zwykle się wykłada. Tę część Sun Zi stawia na równi z wywiadem o wrogu. Pisze o armii, ale ten sam rachunek przydaje się przed każdą negocjacją.
 
 Zapisz dwie rzeczy, w których masz przewagę nad konkurencją, i dwie, w których przegrywasz.
 
@@ -105,13 +105,13 @@ Układa też ranking. Najlepiej pokrzyżować przeciwnikowi plany. Gorzej rozbi�
 
 Dobry dowódca według Sun Zi pokonuje wojska wroga bez bitwy, zdobywa jego miasta bez oblężenia i obala jego państwo bez długiej kampanii.
 
-W biurze oblężenie wygląda jak wielomiesięczny spór o rację, prowadzony mailami z szefem w kopii. Nawet wygrany kosztuje fortunę. Często taniej jest tak zmienić plan, żeby spór w ogóle nie był potrzebny, albo zawczasu dogadać się z ludźmi, od których zależy decyzja.
+W biurze oblężenie wygląda jak wielomiesięczny spór o rację, prowadzony mailami z szefem w kopii. Nawet wygrany zabiera czas całemu zespołowi. Często taniej jest tak zmienić plan, żeby spór w ogóle nie był potrzebny, albo zawczasu dogadać się z ludźmi, od których zależy decyzja.
 
 Zanim wejdziesz w następny spór, zapytaj siebie, czy da się dojść do celu bez niego.
 
 ## Długa wojna nikomu nie służy
 
-W drugim rozdziale Sun Zi liczy koszty. Armia w polu to tysiąc szybkich rydwanów, zaopatrzenie wożone na ogromne odległości i tysiąc uncji srebra wydawanych każdego dnia. Im dłużej trwa kampania, tym bardziej tępieje broń, słabnie zapał żołnierzy, opadają siły, a skarbiec pustoszeje.
+W drugim rozdziale Sun Zi liczy koszty. Armia w polu to tysiąc szybkich rydwanów, zaopatrzenie wożone na ogromne odległości i tysiąc uncji srebra wydawanych każdego dnia. To liczby obrazowe, ale skala kosztów jest jasna. Im dłużej trwa kampania, tym bardziej tępieje broń, słabnie zapał żołnierzy, opadają siły, a skarbiec pustoszeje.
 
 Stąd jedno z jego najtrzeźwiejszych zdań: nie było jeszcze państwa, któremu przewlekła wojna przyniosła korzyść. Bywa głupi pośpiech na wojnie, ale sprytu w przeciąganiu nikt jeszcze nie widział.
 
@@ -123,12 +123,12 @@ Znajdź projekt, który ciągnie się u ciebie najdłużej, i wyznacz datę, kie
 
 ## Zostaw przeciwnikowi wyjście
 
-W siódmym rozdziale Sun Zi daje radę, która dziwnie brzmi w ustach generała. Kiedy otaczasz wroga, zostaw mu wyjście. Nie przypieraj do muru przeciwnika, który nie ma już nic do stracenia.
+W siódmym rozdziale Sun Zi radzi: kiedy otaczasz wroga, zostaw mu wyjście. Nie przypieraj do muru przeciwnika, który nie ma już nic do stracenia.
 
-Wie, o czym mówi, bo w innym miejscu opisuje to samo od drugiej strony. Żołnierze postawieni w sytuacji bez wyjścia walczą najzacieklej. Generał może celowo ustawić tak własne wojsko. Robić to przeciwnikowi to proszenie się o kłopoty.
+W jedenastym rozdziale opisuje to samo od strony własnego wojska. Żołnierze postawieni w sytuacji bez wyjścia walczą najzacieklej. Generał może celowo ustawić tak własne wojsko. Robić to przeciwnikowi to proszenie się o kłopoty.
 
 W rozmowach jest podobnie. Klient, który się pomylił, przyzna się łatwiej, jeśli ma jak wyjść z twarzą: „pewnie dostał pan starą wersję cennika”. Współpracownik przyparty do ściany dowodami będzie się bronił do końca, nawet bez racji.
 
-Tu ta rada spina się z resztą książki. Celem jest wygrana, a nie zniszczenie drugiej strony.
+Sun Zi pisze o otoczonej armii, ale ta sama logika działa przy stole. Chodzi o to, żeby druga strona nie walczyła z desperacji.
 
 Przy następnym sporze zaplanuj, jak druga strona może się wycofać bez utraty twarzy.
