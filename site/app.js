@@ -304,14 +304,18 @@ function czytnikLinijka(k, slowa, el) {
   };
   policzLinie();
   let szer = window.innerWidth;
-  const naResize = (e) => { if (e?.type === 'resize' && window.innerWidth === szer) return; szer = window.innerWidth; const sl = linie[biez]?.od ?? 0; policzLinie(); biez = Math.max(0, linie.findIndex(l => l.do >= sl)); ustawLinie(biez, false); };
+  const przelicz = (plynnie = false) => { const sl = linie[biez]?.od ?? 0; policzLinie(); const n = linie.findIndex(l => l.do >= sl); biez = n < 0 ? linie.length : n; if (tekst.classList.contains('w-trakcie')) ustawLinie(biez, plynnie); };
+  const naResize = () => { if (window.innerWidth === szer) return; szer = window.innerWidth; przelicz(); };
   window.addEventListener('resize', naResize);
-  document.fonts?.ready.then(naResize);
+  // łamanie linii zmienia się po wczytaniu fontu — przeliczamy wtedy i przy każdym starcie
+  const poFoncie = () => przelicz();
+  document.fonts?.addEventListener?.('loadingdone', poFoncie);
+  document.fonts?.ready.then(poFoncie);
   wsk.style.transform = 'scaleX(0)';
   const czasLinii = (l, tempo) => Math.max(l.slowa, 0.5) * 60000 / tempo;
 
   return {
-    wznow() { tekst.classList.add('w-trakcie'); ustawLinie(biez); },
+    wznow() { tekst.classList.add('w-trakcie'); przelicz(true); },
     krok(dt, tempo) {
       uplyw += dt;
       let l = linie[biez];
@@ -329,7 +333,7 @@ function czytnikLinijka(k, slowa, el) {
       for (let j = 0; j < Math.min(biez, linie.length); j++) n += linie[j].slowa;
       return n;
     },
-    zniszcz() { window.removeEventListener('resize', naResize); },
+    zniszcz() { window.removeEventListener('resize', naResize); document.fonts?.removeEventListener?.('loadingdone', poFoncie); },
   };
 }
 
@@ -399,6 +403,7 @@ function czytnikBlysk(k, slowa, el) {
 function ekranPytania(k) {
   const nr = sesja.odpowiedzi.length;
   if (nr >= k.pytania.length) return policzWynik(k);
+  document.body.classList.add('pelny');
   const p = k.pytania[nr];
   const pf = p.odpowiedzi.length === 2 && /^prawda$/i.test(p.odpowiedzi[0]);
   app.innerHTML = `
@@ -473,7 +478,7 @@ function ekranWynik(k) {
       </div>` : ''}
       <div class="przyciski">
         ${nastepna ? `<a class="btn" href="#/karta/${encodeURIComponent(nastepna.id)}">Następna: ${esc(nastepna.tytul)}</a>` : ''}
-        <a class="btn btn-drugi" href="#/postep">Postęp</a>
+        <a class="btn ${nastepna ? 'btn-drugi' : ''}" href="#/postep">Postęp</a>
         <a class="link" href="#/karta/${encodeURIComponent(k.id)}" style="text-align:center">Przeczytaj jeszcze raz</a>
       </div>
     </div>`;

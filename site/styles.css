@@ -187,7 +187,7 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius
 .tekst-linijka h2 { font-size: 24px; font-weight: 900; margin: 34px 0 12px; line-height: 1.25; }
 .tekst-linijka h2:first-child { margin-top: 0; }
 .tekst-linijka p { margin: 0 0 .9em; }
-.tekst-linijka .w { transition: opacity .25s; }
+.tekst-linijka .w { transition: opacity .12s; }
 .tekst-linijka.w-trakcie .w { opacity: .74; }
 .tekst-linijka.w-trakcie .w.biezaca { opacity: 1; }
 .tekst-linijka.w-trakcie .w.przeczytana { opacity: .3; }

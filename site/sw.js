@@ -1,5 +1,5 @@
 // Service worker: apka i karty działają bez internetu. WERSJA podbija `npm run build`.
-const WERSJA = '2f2dd384e1';
+const WERSJA = 'b3a6e307b0';
 const CACHE = `sc-${WERSJA}`;
 const PLIKI = [
   './', 'index.html', 'app.js', 'styles.css', 'karty.json', 'manifest.webmanifest',
