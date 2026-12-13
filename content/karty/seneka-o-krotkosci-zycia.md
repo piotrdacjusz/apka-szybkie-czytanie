@@ -6,6 +6,7 @@ kategoria: Filozofia
 podtytul: Na co idzie twój czas
 opis: Doba za krótka, a lata lecą coraz szybciej? Ten sam problem miał przyjaciel Seneki dwa tysiące lat temu. Zarządzał dostawami zboża do Rzymu i nie miał czasu na nic, więc Seneka napisał mu ten list. Dowiesz się z niego, gdzie ucieka czas i czemu „odpocznę na emeryturze” to kiepski plan. A na koniec Seneka podpowiada, jak dołożyć sobie kilka stuleci.
 slowa: 782
+kolejnosc: 1
 podsumowanie:
   teza: Według Seneki czasu wystarczy, jeśli przestaniesz go rozdawać.
   punkty:

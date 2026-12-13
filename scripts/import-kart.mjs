@@ -144,7 +144,7 @@ function parsujKarte(tekst, plik) {
     const q = { typ: p.typ || '', pytanie: p.pytanie, odpowiedzi: p.odpowiedzi, poprawna: p.poprawna };
     const refy = [].concat(p.idee || [], p.idea || []).map(Number).filter(n => n >= 1 && n <= idee.length);
     let w = (p.wyjasnienie || '').replace(/\s*\((?:idea|idee)\s+[^)]+\)/gi, '').trim();
-    if (Array.isArray(q.odpowiedzi) && q.odpowiedzi.length === 2 && /^prawda$/i.test(q.odpowiedzi[0])) {
+    if (Array.isArray(q.odpowiedzi) && q.odpowiedzi.length === 2 && /^prawda\b/i.test(q.odpowiedzi[0]) && /^fałsz\b/i.test(q.odpowiedzi[1])) {
       q.pytanie = q.pytanie.replace(/\s*Prawda czy fałsz[^?]*\?/i, '').replace(/\s*Dlaczego\?\s*$/i, '').trim();
       w = w.replace(/^(prawda|fałsz)\s*[:.,–—-]\s*/i, '');
     }
@@ -155,10 +155,11 @@ function parsujKarte(tekst, plik) {
   const slowa = idee.reduce((n, i) => n + policzSlowa(i.tytul) + i.akapity.reduce((k, a) => k + policzSlowa(a), 0), 0);
   return {
     meta: {
-      id: meta.id || slug(`${meta.autor || ''} ${meta.tytul}`),
+      id: meta.id || (/^karta-/.test(path.basename(plik)) ? slug(`${meta.autor || ''} ${meta.tytul}`) : slug(path.basename(plik, '.md'))),
       tytul: meta.tytul, autor: meta.autor || '', kategoria: meta.kategoria || 'Inne',
       ...(meta.podtytul ? { podtytul: meta.podtytul } : {}),
       opis: meta.opis || '', slowa,
+      ...(meta.kolejnosc != null ? { kolejnosc: meta.kolejnosc } : {}),
       podsumowanie, pytania,
       zrodlo: path.basename(plik),
     },
@@ -170,7 +171,9 @@ function zapisz({ meta, idee }) {
   const plik = path.join(CEL, `${meta.id}.md`);
   if (fs.existsSync(plik)) {
     const stary = fs.readFileSync(plik, 'utf8').match(/^---\n([\s\S]*?)\n---/);
-    if (stary && YAML.parse(stary[1])?.edytowane) { console.log(`pomijam (edytowane: true) ${meta.id}`); return; }
+    const st = stary ? YAML.parse(stary[1]) : null;
+    if (st?.edytowane) { console.log(`pomijam (edytowane: true) ${meta.id}`); return; }
+    if (st?.kolejnosc != null && meta.kolejnosc == null) meta.kolejnosc = st.kolejnosc; // kolejność ustawiona w repo zostaje
   }
   const body = idee.map(i => `## ${i.tytul}\n\n${i.akapity.join('\n\n')}\n`).join('\n');
   fs.writeFileSync(plik, `---\n${YAML.stringify(meta, { lineWidth: 0 })}---\n\n${body}`);

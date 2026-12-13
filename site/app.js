@@ -405,7 +405,7 @@ function ekranPytania(k) {
   if (nr >= k.pytania.length) return policzWynik(k);
   document.body.classList.add('pelny');
   const p = k.pytania[nr];
-  const pf = p.odpowiedzi.length === 2 && /^prawda$/i.test(p.odpowiedzi[0]);
+  const pf = p.odpowiedzi.length === 2 && /^prawda\b/i.test(p.odpowiedzi[0]) && /^fałsz\b/i.test(p.odpowiedzi[1]);
   app.innerHTML = `
     <div class="ekran">
       <div class="licznik-pyt">Pytanie ${nr + 1} z ${k.pytania.length}</div>
