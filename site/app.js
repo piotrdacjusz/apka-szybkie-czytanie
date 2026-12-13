@@ -280,6 +280,7 @@ function czytnikLinijka(k, slowa, el) {
   });
   if (wAk) html += '</p>';
   el.innerHTML = html + '</div>';
+  el.classList.add('przewijak'); // własny kontener przewijania: pasek u góry stoi, Safari nie chowa paska adresu
   const tekst = $('#tekst', el), wsk = $('#wsk', el);
   const spany = [...tekst.querySelectorAll('.w')];
   let linie = [], biez = 0, uplyw = 0;
@@ -305,8 +306,8 @@ function czytnikLinijka(k, slowa, el) {
     });
     const l = linie[n]; if (!l) return;
     wsk.style.top = (l.bottom - 1) + 'px'; wsk.style.left = l.left + 'px'; wsk.style.width = (l.right - l.left) + 'px';
-    const cel = tekst.getBoundingClientRect().top + window.scrollY + l.top - window.innerHeight * 0.36;
-    window.scrollTo({ top: Math.max(0, cel), behavior: plynnie ? 'smooth' : 'auto' });
+    const cel = tekst.offsetTop + l.top - el.clientHeight * 0.36;
+    el.scrollTo({ top: Math.max(0, cel), behavior: plynnie ? 'smooth' : 'auto' });
   };
   policzLinie();
   let szer = window.innerWidth;

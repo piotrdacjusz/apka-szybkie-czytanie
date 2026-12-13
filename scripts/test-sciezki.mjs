@@ -49,8 +49,13 @@ try {
     await p.click('#czytaj');
     await p.waitForSelector('#scena-czytania', { state: 'attached' });
     await p.mouse.click(195, 420); // start
-    await p.waitForTimeout(tryb === 'linijka' ? 12000 : 9000);
-    if (nr === 0) await zrzut(tryb === 'linijka' ? '04-czytanie-linijka' : '05-czytanie-blysk');
+    await p.waitForTimeout(tryb === 'linijka' ? 12000 : 7300);
+    if (nr === 0 && tryb === 'linijka') {
+      // zrzut w pauzie: stan linijki stoi, a nie łapiemy przejścia między liniami
+      await p.mouse.click(195, 300); await p.waitForSelector('#pauza.widoczna');
+      await zrzut('04-czytanie-linijka');
+      await p.click('#wznow');
+    } else if (nr === 0) await zrzut('05-czytanie-blysk');
     if (doKonca) {
       // do końca tekstu (~900 sł. przy 900 sł./min ≈ 1 min)
       await p.waitForSelector('.licznik-pyt', { timeout: 120000 });

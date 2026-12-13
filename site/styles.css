@@ -181,6 +181,7 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border-radius
 .podpowiedz span { display: inline-block; background: var(--tekst); color: var(--tlo); padding: 10px 16px; border-radius: 22px; font-weight: 700; font-size: 16px; }
 
 /* ---------- tryb linijka ---------- */
+.przewijak { position: fixed; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .tekst-linijka {
   max-width: 34em; margin: 0 auto; padding: calc(80px + env(safe-area-inset-top)) 22px 70vh; font-size: 21px; line-height: 1.62; position: relative;
 }
